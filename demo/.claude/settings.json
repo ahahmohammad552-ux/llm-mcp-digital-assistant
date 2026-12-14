@@ -1,0 +1,6 @@
+{
+  "outputStyle": "数字化智能助手",
+  "permissions": {
+    "deny": ["Bash", "PowerShell", "Read", "Edit", "Write", "Glob", "Grep", "NotebookEdit", "WebFetch", "WebSearch", "Skill", "Agent"]
+  }
+}

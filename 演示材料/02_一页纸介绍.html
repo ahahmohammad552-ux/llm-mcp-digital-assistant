@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>基于LLM与MCP的数字化智能助手 · 一页纸介绍</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --surface-1: #ffffff;
+    --surface-2: #f5f7fa;
+    --line: #dde1e7;
+    --text-primary: #191919;
+    --text-secondary: #5f6368;
+    --accent: #257de0;
+    --accent-tint: #eaf2fc;
+    --track: #e3ecf8;
+    --baseline: #a7adb5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--surface-1); }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    padding: 9mm 12mm 14mm;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: var(--text-primary); font-size: 9.4pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 9px; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: 0.5px; }
+  .meta { color: var(--text-secondary); font-size: 9.5pt; margin-top: 2px; }
+  .pitch { font-size: 9.6pt; margin: 0 0 7px; }
+  h2 { font-size: 10.8pt; margin: 0 0 3px; color: var(--accent); }
+  section { margin-bottom: 7px; }
+  ul { margin: 0; padding-left: 1.2em; }
+  li { margin: 1px 0; }
+  .muted { color: var(--text-secondary); }
+  .arch img { width: 82%; margin: 0 auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--surface-2); border-radius: 6px; padding: 8px 10px; }
+  /* 对照条：同一指标下，本方案和对照组 */
+  .meter { margin: 2px 0 6px; }
+  .meter .label { font-size: 8.8pt; color: var(--text-secondary); margin-bottom: 2px; }
+  .row { display: grid; grid-template-columns: 82px 1fr 52px; align-items: center; gap: 8px; margin: 3px 0; }
+  .row .name { font-size: 9pt; }
+  .track { height: 10px; background: var(--track); border-radius: 0 4px 4px 0; }
+  .fill { height: 10px; border-radius: 0 4px 4px 0; }
+  .fill.ours { background: var(--accent); }
+  .fill.base { background: var(--baseline); }
+  .row .val { font-size: 10pt; font-weight: 700; text-align: right; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .kpi { background: var(--surface-1); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; }
+  .kpi .num { font-size: 12.5pt; font-weight: 700; line-height: 1.2; }
+  .kpi .cap { font-size: 8pt; color: var(--text-secondary); }
+  .note { font-size: 8.5pt; color: var(--text-secondary); margin-top: 4px; }
+  footer { position: absolute; left: 12mm; right: 12mm; bottom: 6mm; font-size: 8.5pt; color: var(--text-secondary);
+           border-top: 1px solid var(--line); padding-top: 4px; display: flex; justify-content: space-between; }
+  body { position: relative; }
+  b.k { color: var(--text-primary); }
+</style>
+</head>
+<body>
+<header>
+  <h1>基于LLM与MCP的数字化智能助手</h1>
+  <div class="meta">个人项目｜产品负责人｜2026.12｜V1 原型｜全部为模拟数据</div>
+</header>
+
+<p class="pitch">部门专属的智能助手，服务 ERP 等业务系统的使用者。同事用大白话提问：<b class="k">查业务数据</b>按月报口径回答并附图表；<b class="k">系统操作问题</b>依据部门知识库回答；答不了的<b class="k">先出工单草稿</b>，申请人确认后私信给对口老师；单据到期由规则脚本<b class="k">私信提醒</b>责任人。首期接入采购到付款。</p>
+
+<section>
+  <h2>为什么做</h2>
+  <ul>
+    <li>实习时负责采购全流程月度复算，发现部门被重复琐碎的事占用：<b class="k">系统操作求助</b>又多又重复，集中找少数老师；部门知识库常被忽略，新员工上手慢。</li>
+    <li>带教提出：审核通过后常有人<b class="k">忘记提单</b>，单据停滞；月度复算一个月才更新一次；一线需求靠人主动填表。</li>
+  </ul>
+</section>
+
+<section class="arch">
+  <h2>怎么做</h2>
+  <img src="03_架构图.svg" alt="架构图：客户端、MCP 工具层、数据与通知层">
+</section>
+
+<div class="cols">
+  <section>
+    <h2>关键取舍</h2>
+    <ul>
+      <li><b class="k">口径封装成工具</b>，模型不自由写 SQL：数字和月报一致，可复核。</li>
+      <li><b class="k">权限和工单确认放在工具层</b>：不靠提示词，模型绕不过去。</li>
+      <li><b class="k">提醒用规则脚本</b>，不用大模型：便宜、稳定、可追溯。</li>
+      <li><b class="k">工单先出草稿再提交</b>，只提一两项可补充的信息：不让登记变成填表。</li>
+      <li><b class="k">不做按单号追进度</b>：金蝶里已有单据关系图，交给知识库教大家用。</li>
+      <li><b class="k">用 MCP</b>：工具写一次，换 Claude、DeepSeek、飞书都不用重写。</li>
+    </ul>
+    <p class="note">共 42 条决策记录，写明选项、选择和理由。</p>
+  </section>
+
+  <section class="card">
+    <h2>实测结果</h2>
+    <div class="meter">
+      <div class="label">数据准确率，同一模型 DeepSeek flash</div>
+      <div class="row"><span class="name">口径工具</span><div class="track"><div class="fill ours" style="width:100%"></div></div><span class="val">100%</span></div>
+      <div class="row"><span class="name">自由写 SQL</span><div class="track"><div class="fill base" style="width:48%"></div></div><span class="val">48%</span></div>
+    </div>
+    <div class="meter">
+      <div class="label">操作题回答正确性，满分 2，Claude 匿名评审</div>
+      <div class="row"><span class="name">有知识库</span><div class="track"><div class="fill ours" style="width:95.5%"></div></div><span class="val">约 1.9</span></div>
+      <div class="row"><span class="name">没有知识库</span><div class="track"><div class="fill base" style="width:43%"></div></div><span class="val">0.86</span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">≥ 98%</div><div class="cap">路由准确率</div></div>
+      <div class="kpi"><div class="num">96%</div><div class="cap">陌生问法检索命中 Hit@3</div></div>
+      <div class="kpi"><div class="num">27 / 27</div><div class="cap">工单全部经申请人确认才提交</div></div>
+      <div class="kpi"><div class="num">约 4 秒</div><div class="cap">平均响应；对照组约 20 秒</div></div>
+    </div>
+    <p class="note">模拟数据上的离线评测：104 题，每题跑 3 次。</p>
+  </section>
+</div>
+
+<section>
+  <h2>怎么验证和迭代</h2>
+  <ul>
+    <li><b class="k">三层评分</b>：独立脚本从原始单据算标准答案；Claude 匿名评审 0/1/2；我按一线视角打满意度。按 60/40 合成，答错一票否决，分歧题由我复核。</li>
+    <li><b class="k">5 轮亲手试问</b>：前 4 轮不满意数 6/11 → 4/6 → 0/5 → 0/16。规矩从 v1 改到 v2.10.3；只抽题复跑曾漏掉副作用，之后改规矩一律全量重跑，前后抓到 2 次回归。</li>
+  </ul>
+</section>
+
+<footer>
+  <span>全部为模拟数据和模拟知识库，不含任何真实公司信息；数字为模拟数据上的离线评测结果。</span>
+  <span>2026.12</span>
+</footer>
+</body>
+</html>

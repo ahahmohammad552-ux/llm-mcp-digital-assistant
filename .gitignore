@@ -1,0 +1,22 @@
+# 运行环境与缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 本机生成：MCP 配置里有本机绝对路径，用 scripts/setup_mcp.py 重新生成
+.mcp.json
+demo/.mcp.json
+harness_mcp.yml
+
+# 运行产物：用 mock_erp.generator 和 sync.run_sync 重新生成
+data/
+outputs/
+outbox/
+logs/
+eval/answer_key.json
+
+# 评测过程文件：只保留报告
+eval/results/*
+!eval/results/评测报告.md
+!eval/results/测试集修正说明.md
+eval/feedback_candidates.csv

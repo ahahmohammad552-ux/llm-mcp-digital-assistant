@@ -1,0 +1,6 @@
+# 数字化智能助手的 Python 依赖。版本是 V1 原型定稿时（2026-12-12）实际运行的版本，Python 3.14。
+mcp==2.3.0          # MCP 官方 SDK：工具服务和评测客户端
+pandas==3.1.2       # 同步层建链、分类
+matplotlib==3.11.2  # PNG 图表
+openai==3.66.0      # 评测运行器调用 DeepSeek（OpenAI 兼容接口）
+openpyxl==3.1.5     # 满意度打分表读写
